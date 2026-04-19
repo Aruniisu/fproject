@@ -1,10 +1,20 @@
+import os
+from dotenv import load_dotenv
 from orchestrator import AegisOrchestrator
 import time
 import sys
 
+# .env ෆයිල් එකේ තියෙන දත්ත කියවීමට
+load_dotenv()
+
 def main():
-    API_KEY = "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" 
+    # ⚠️ මෙතන තිබුණු API Key එක වෙනුවට රහසිගතව මෙහෙම ගන්නවා
+    API_KEY = os.getenv("GROQ_API_KEY") 
     
+    if not API_KEY:
+        print("\n❌ Error: API Key not found! Please check your .env file.")
+        return
+
     print("\n" + "═"*55)
     print(" 🛡️  Smart Devops Assistant: AGENTIC CI/CD AUTOMATION SYSTEM")
     print("═"*55)
@@ -13,7 +23,6 @@ def main():
     aegis = AegisOrchestrator(API_KEY)
     
     print("\n--- Starting Autonomous Pipeline ---")
-    
     
     steps = [
         ("Initializing Aegis Orchestrator...", 1),
@@ -34,7 +43,7 @@ def main():
         print("\n" + "═"*55)
         print("🎉 ALL STEPS COMPLETED SUCCESSFULLY!")
         print(f"📦 Identified Framework : {result['tech']}")
-        print(f"🚀 Deployment Status    : Live")
+        print(f"🚀 Deployment Status     : Live")
         print(f"🌍 Live Application Link: {result['link']}")
         print("═"*55)
         print("\n(Note: Click the link above to view your application)")
